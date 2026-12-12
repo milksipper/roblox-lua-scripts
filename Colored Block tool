@@ -1,0 +1,35 @@
+local tool = script.Parent
+local handle = tool.Handle
+local sizzle = tool.Sizzle
+
+local isHolding = false
+local WAIT_TIME = 0.2
+
+tool.Equipped:Connect(function()
+	print("this tool has been equipped")
+	sizzle:Play()
+end)
+
+tool.Unequipped:Connect(function()
+	print("this tool has been unequipped")
+end)
+
+tool.Activated:Connect(function()
+	print("Tool has been Activated")
+	isHolding = true
+	tool:ScaleTo(2)
+	
+	while isHolding do
+		--change color randomly until player lets go
+		handle.Color = Color3.fromRGB(math.random(0, 255), math.random(0, 255), math.random(0, 255))
+		task.wait(WAIT_TIME)
+	end
+	
+	game.Players:FindFirstChild("slivco629").leaderstats.Clicks.Value += 1
+end)
+
+tool.Deactivated:Connect(function()
+	print("Tool has been Deactivated")
+	isHolding = false
+	tool:ScaleTo(1)
+end)
