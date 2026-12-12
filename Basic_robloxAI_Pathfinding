@@ -1,0 +1,31 @@
+local PathFindingService = game:GetService("PathfindingService")
+
+local npc = script.Parent
+local humanoid = npc:WaitForChild("Humanoid")
+local goalPart = game.Workspace:WaitForChild("GoalPart")
+
+local path = PathFindingService:CreatePath()
+
+local success, errorMessage = pcall(function()
+	path:ComputeAsync(npc.PrimaryPart.Position, goalPart.Position)
+end)
+
+if success then
+	for _,waypoint in pairs(path:GetWaypoints()) do
+		local part = Instance.new("Part")
+		part.Material = "Neon"
+		part.Anchored = true
+		part.CanCollide = false
+		part.Shape = "Ball"
+		part.Position = waypoint.Position
+		part.Color = Color3.fromRGB(128, 0, 128)
+		part.Parent = game.Workspace
+		
+		humanoid:MoveTo(waypoint.Position)
+		humanoid.MoveToFinished:Wait()
+
+	end
+	
+else
+	warn(errorMessage)
+end
