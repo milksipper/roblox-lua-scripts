@@ -1,0 +1,23 @@
+local function onPlayerjoined(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	
+	local cash = Instance.new("IntValue")
+	cash.Name = "Cash"
+	cash.Value = 0
+	cash.Parent = leaderstats
+	
+	local gems = Instance.new("IntValue")
+	gems.Name = "Gems"
+	gems.Value = 0
+	gems.Parent = leaderstats
+	
+	leaderstats.Parent = player
+end
+
+local Players = game:GetService("Players")
+Players.PlayerAdded:Connect(onPlayerjoined)
+
+for _, player in pairs(Players:GetPlayers()) do
+	onPlayerjoined(player)
+end
